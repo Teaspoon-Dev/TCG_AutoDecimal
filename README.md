@@ -17,9 +17,7 @@ When setting prices for single cards, bulk boxes, or play tables, the input fiel
 - Typing `4` `5` `0` `0` results in `$45.00`.
 
 ## Installation
-1. Install [BepInEx](https://github.com/BepInEx/BepInEx) for TCG Card Shop Simulator.
-2. Download the latest release of this mod.
-3. Extract `TCG_AutoDecimal.dll` into your `BepInEx/plugins/` folder.
+Ensure you have BepInEx installed, then simply extract `TCG_AutoDecimal.dll` into your `BepInEx/plugins/` folder.
 
 ## Source Code
 This mod is open-source. View the code or report issues on GitHub:

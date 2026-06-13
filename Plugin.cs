@@ -180,4 +180,47 @@ namespace TCG_AutoDecimal
             Plugin.FormatInputField(__instance, "m_SetPriceInput", ref _isFormatting);
         }
     }
+
+    [HarmonyPatch(typeof(VirtualKeyboardScreenUI), "UpdateOutputText")]
+    public class Patch_VirtualKeyboardScreenUI_AutoDecimal
+    {
+        private static bool _isFormatting = false;
+
+        private static void Prefix(VirtualKeyboardScreenUI __instance)
+        {
+            if (!Plugin.ConfigEnablePriceSettingShifting.Value) return;
+            if (_isFormatting) return;
+
+            try
+            {
+                var traverse = Traverse.Create(__instance);
+                string rawText = traverse.Field("m_CurrentString").GetValue<string>();
+                
+                if (string.IsNullOrEmpty(rawText)) return;
+
+                string digitsOnly = new string(rawText.Where(char.IsDigit).ToArray());
+                if (string.IsNullOrEmpty(digitsOnly))
+                {
+                    digitsOnly = "0";
+                }
+
+                if (long.TryParse(digitsOnly, out long number))
+                {
+                    string formatted = (number / 100f).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+                    
+                    if (rawText != formatted)
+                    {
+                        _isFormatting = true;
+                        traverse.Field("m_CurrentString").SetValue(formatted);
+                        _isFormatting = false;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Plugin.Log.LogError($"[AutoDecimal] VirtualKeyboard formatting error: {ex}");
+                _isFormatting = false;
+            }
+        }
+    }
 }
