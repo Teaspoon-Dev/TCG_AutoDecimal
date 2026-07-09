@@ -9,7 +9,7 @@ using HarmonyLib;
 
 namespace TCG_AutoDecimal
 {
-    [BepInPlugin("com.teaspoondev.tcg_autodecimal", "TCG AutoDecimal", "1.0.0")]
+    [BepInPlugin("com.teaspoondev.tcg_autodecimal", "TCG AutoDecimal", "1.1.0")]
     public class Plugin : BaseUnityPlugin
     {
         internal static ManualLogSource Log;
@@ -122,10 +122,6 @@ namespace TCG_AutoDecimal
 
                 // Read the target total from the cashier counter.
                 double targetTotal = Traverse.Create(cashierCounter).Field("m_TotalScannedItemCost").GetValue<double>();
-
-                // Only auto-insert if the target actually has cents.
-                double cents = targetTotal - Math.Floor(targetTotal);
-                if (cents < 0.001) return; // Whole dollar — leave existing behavior intact.
 
                 // Compare the integer portion of what the user has typed so far
                 // against the integer portion of the target total.
